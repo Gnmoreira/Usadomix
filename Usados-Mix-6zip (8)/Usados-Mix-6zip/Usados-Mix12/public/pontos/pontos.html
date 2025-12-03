@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pontos de Entrega - UsadoMix</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- jQuery + máscara -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>Usado <span>Mix</span></h1>
+    <nav>
+        <ul>
+            <li><a href="../home.html">Home</a></li>
+            <li><a href="../produtos/produtos.html">Produtos</a></li>
+            <li><a href="../categorias/categorias.html">Categorias</a></li>
+            <li><a href="../pedidos/pedidos.html">Pedidos</a></li>
+            <li><a href="../comentarios/comentarios.html">Comentários</a></li>
+            <li><a class="ativo" href="pontos.html">Pontos</a></li>
+            <li><a href="../doacoes/doacoes.html">Doações</a></li>
+            <li><a href="#" onclick="logout()">Sair</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- SCRIPT DE AUTENTICAÇÃO SEPARADO -->
+<script>
+    if (!localStorage.getItem("usuarioLogado")) {
+        window.location.href = "/index.html";
+    }
+    function logout() {
+        localStorage.removeItem("usuarioLogado");
+        window.location.href = "/index.html";
+    }
+</script>
+
+<main class="container">
+
+    <!-- ==========================
+         FORMULÁRIO
+    =========================== -->
+    <div class="form-card">
+        <h2>Cadastrar / Editar Ponto</h2>
+
+        <form id="form-ponto">
+            <label>Nome:</label>
+            <input type="text" id="nome" required>
+
+            <label>CEP:</label>
+            <input type="text" id="cep" required>
+
+            <label>Endereço:</label>
+            <input type="text" id="endereco" required>
+
+            <label>Bairro:</label>
+            <input type="text" id="bairro" required>
+
+            <label>Cidade:</label>
+            <input type="text" id="cidade" required>
+
+            <label>Estado:</label>
+            <input type="text" id="estado" required>
+
+            <label>Telefone:</label>
+            <input type="text" id="telefone" required>
+
+            <label>Horário:</label>
+            <input type="text" id="horario" placeholder="08h - 17h" required>
+
+            <button type="submit">Cadastrar Ponto</button>
+        </form>
+    </div>
+
+    <!-- ==========================
+         LISTA DE PONTOS
+    =========================== -->
+    <div class="lista-container" id="lista-pontos">
+        <!-- carregado pelo JS -->
+    </div>
+
+</main>
+
+<footer>
+    © 2025 Usado Mix – Todos os direitos reservados.
+</footer>
+
+<!-- SCRIPT DO PONTOS.JS SEPARADO -->
+<script src="pontos.js"></script>
+
+</body>
+</html>

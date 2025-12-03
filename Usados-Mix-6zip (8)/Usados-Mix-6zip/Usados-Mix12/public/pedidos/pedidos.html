@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usado Mix - Pedidos</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Usado <span>Mix</span></h1>
+    <nav>
+        <ul>
+            <li><a href="/home.html">Home</a></li>
+            <li><a href="/produtos/produtos.html">Produtos</a></li>
+            <li><a href="/categorias/categorias.html">Categorias</a></li>
+            <li><a class="ativo" href="/pedidos/pedidos.html">Pedidos</a></li>
+            <li><a href="/comentarios/comentarios.html">Comentários</a></li>
+            <li><a href="/pontos/pontos.html">Pontos</a></li>
+            <li><a href="/doacoes/doacoes.html">Doações</a></li>
+            <li><a href="#" onclick="logout()">Sair</a></li>
+        </ul>
+    </nav>
+</header>
+
+<script>
+    if (!localStorage.getItem("usuarioLogado")) {
+        window.location.href = "/index.html";
+    }
+    function logout() {
+        localStorage.removeItem("usuarioLogado");
+        window.location.href = "/index.html";
+    }
+</script>
+
+<main>
+
+    <h2>Carrinho de Pedidos</h2>
+
+    <!-- CONTAINER PRINCIPAL -->
+    <div class="container" >
+
+        <!-- Selecionar o ponto -->
+        <div class="card left-card">
+            <h3>Selecione o Ponto do Pedido:</h3>
+            <select id="selectPonto" class="form-control">
+                <option>Carregando pontos...</option>
+            </select>
+        </div>
+
+        <!-- Seus itens -->
+        <div class="card left-card" >
+            <h3>Seus Itens</h3>
+            <div id="listaCarrinho" class="itens-carrinho">
+                Seu carrinho está vazio.
+            </div>
+        </div>
+
+        <!-- Resumo -->
+        <div class="card right-card" >
+            <h3>Resumo do Pedido</h3>
+
+            <p>Subtotal (<span id="qtdItens">0</span> itens)  
+                <strong>R$ <span id="subtotal">0,00</span></strong></p>
+
+            <p>Taxa da plataforma  
+                <strong>R$ <span id="taxa">5,00</span></strong></p>
+
+            <p>Entrega (a combinar)  
+                <strong>R$ <span id="entrega">0,00</span></strong></p>
+
+            <h3>Total  
+                <strong>R$ <span id="total">0,00</span></strong></h3>
+
+            <button id="btnFinalizar">Finalizar Pedido</button>
+        </div>
+    </div>
+
+
+    <!-- LISTA DE PEDIDOS SALVOS -->
+    <h2 >Pedidos Salvos</h2>
+
+    <div class="container-tabela" >
+        <table >
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Ponto</th>
+                    <th>Total (R$)</th>
+                    <th>Data</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <!-- AQUI O JS INSERE OS PEDIDOS -->
+            <tbody id="tabelaPedidos"></tbody>
+        </table>
+    </div>
+
+</main>
+
+<footer>
+    © 2025 Usado Mix — Todos os direitos reservados.
+</footer>
+
+<script src="/pedidos/pedidos.js"></script>
+
+</body>
+</html>
